@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-07
+
 ### Security
 
 - **Go toolchain moved to 1.26.11**, clearing GO-2026-6859 (CVE-2026-97054): an HTTP/1 `net/http` server that uses `MaxBytesReader` or `MaxBytesHandler` can crash with a runtime panic when a handler reads the request body while writing response headers, because the automatic `Connection: close` header is set without synchronization. govulncheck reports it as reachable because Ballast's webhook and metrics servers use the affected `net/http` server code, but neither Ballast nor controller-runtime wraps request bodies in `MaxBytesReader`, so a default install is not believed exploitable. The builder image moves to `golang:1.27.4`.
