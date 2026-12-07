@@ -1,6 +1,6 @@
 module github.com/tight-line/ballast
 
-go 1.26.10
+go 1.26.11
 
 require (
 	github.com/alicebob/miniredis/v2 v2.41.0

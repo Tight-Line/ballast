@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Go toolchain moved to 1.26.11**, clearing GO-2026-6859 (CVE-2026-97054): an HTTP/1 `net/http` server that uses `MaxBytesReader` or `MaxBytesHandler` can crash with a runtime panic when a handler reads the request body while writing response headers, because the automatic `Connection: close` header is set without synchronization. govulncheck reports it as reachable because Ballast's webhook and metrics servers use the affected `net/http` server code, but neither Ballast nor controller-runtime wraps request bodies in `MaxBytesReader`, so a default install is not believed exploitable. The builder image moves to `golang:1.27.4`.
+
+### Changed
+
+- Dependency updates: the grouped Go minor and patch bumps across 20 modules (Kubernetes libraries to 0.37.3, controller-runtime to 0.25.3, OpenTelemetry to 1.48.0, `go-redis` to 9.24.1, `grpc` to 1.85.0) and the GitHub Actions group across 11 actions (`harden-runner` 2.23.0, `setup-go` 7.1.0, CodeQL 4.39.5, `scorecard-action` 2.6.0).
+
 ## [0.7.1] - 2026-11-10
 
 ### Security
