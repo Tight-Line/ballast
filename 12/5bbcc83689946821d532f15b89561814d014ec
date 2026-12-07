@@ -1,0 +1,21 @@
+CHANGELOG.md
+  s_f64f60bf03aebf::t_db5f0577d6cd13 10-17
+go.mod
+  s_f64f60bf03aebf::t_849874ff488395 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "125bbcc83689946821d532f15b89561814d014ec",
+  "prompts": {},
+  "sessions": {
+    "s_f64f60bf03aebf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3f3f1eaa-3b9c-4f07-81d2-3d3e695bed1a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Nick Marden <nmarden@avvo.com>"
+    }
+  }
+}
