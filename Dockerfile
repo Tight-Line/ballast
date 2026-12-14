@@ -1,7 +1,7 @@
 # Build stage. --platform=$BUILDPLATFORM keeps the Go toolchain on the native
 # runner architecture and cross-compiles for $TARGETARCH (see GOARCH below), so
 # an arm64 build doesn't run the whole builder under slow QEMU emulation.
-FROM --platform=$BUILDPLATFORM golang:1.27.4@sha256:205c7636d74e0ffbe3d007162df7d74f859f5a8c8322dfb9f907977686c126cf AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb AS builder
 ARG TARGETOS
 ARG TARGETARCH
 ARG VERSION=dev
